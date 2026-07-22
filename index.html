@@ -23,7 +23,6 @@
             --glass-bg: rgba(255, 255, 255, 0.05);
             --glass-border: rgba(255, 255, 255, 0.1);
 
-            /* Custom Easing */
             --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
             --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
             --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -33,13 +32,11 @@
             --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
             --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
-            /* Motion Durations */
             --transition-fast: 0.2s;
             --transition-normal: 0.3s;
             --transition-medium: 0.5s;
             --transition-slow: 0.8s;
 
-            /* Glow Colors */
             --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.3), 0 0 40px rgba(0, 212, 255, 0.1);
             --glow-blue: 0 0 20px rgba(0, 102, 255, 0.3), 0 0 40px rgba(0, 102, 255, 0.1);
             --glow-purple: 0 0 20px rgba(123, 47, 255, 0.3), 0 0 40px rgba(123, 47, 255, 0.1);
@@ -108,6 +105,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            z-index: 1001;
         }
 
         .nav-links {
@@ -736,17 +734,6 @@
             backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
             border-radius: 20px;
-            padding: 2.5rem;
-        }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .form-group {
-            display: flex;
             flex-direction: column;
             gap: 0.5rem;
         }
@@ -940,38 +927,334 @@
             100% { transform: scaleX(0); transform-origin: right; }
         }
 
+        /* ===== MOBILE NAV ===== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 0;
+            position: relative;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s var(--ease-out-expo);
+            position: absolute;
+        }
+
+        .hamburger span:nth-child(1) { transform: translateY(-7px); }
+        .hamburger span:nth-child(2) { transform: translateY(0); }
+        .hamburger span:nth-child(3) { transform: translateY(7px); }
+
+        .hamburger.active span:nth-child(1) { transform: translateY(0) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(0) rotate(-45deg); }
+
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 39, 0.5);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s var(--ease-out-expo);
+        }
+
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100%;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--glass-border);
+            z-index: 999;
+            padding: 6rem 2rem 2rem;
+            transition: right 0.4s var(--ease-out-expo);
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: 1rem 1.2rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            border-radius: 12px;
+            transition: all 0.3s var(--ease-out-expo);
+        }
+
+        .mobile-nav a:hover,
+        .mobile-nav a:active {
+            background: var(--glass-bg);
+            color: var(--accent-cyan);
+        }
+
+        /* ===== RESPONSIVE BREAKPOINTS ===== */
+        @media (max-width: 1200px) {
+            .hero {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            .hero-visual {
+                height: auto;
+                width: 100%;
+                max-width: 400px;
+            }
+            .hero-card {
+                max-width: 100%;
+                transform: none !important;
+            }
+            .contact-grid {
+                gap: 2rem;
+            }
+        }
+
         @media (max-width: 968px) {
             .hero {
                 padding-top: 5rem;
-                gap: 1.5rem;
+                gap: 2.5rem;
+            }
+
+            .hero-buttons {
+                margin-bottom: 0.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: clamp(2rem, 6vw, 3rem);
+            }
+
+            .hero-content .subtitle {
+                font-size: 1rem;
+                white-space: normal !important;
+            }
+
+            .hero-content p {
+                font-size: 0.95rem;
             }
 
             .hero-visual {
                 height: auto;
+                width: 100%;
+                max-width: 340px;
+            }
+
+            .hero-card {
+                padding: 0.8rem 1.2rem 1.5rem;
+                transform: none !important;
+            }
+
+            .hero-card .profile-small {
+                width: 100px;
+                height: 100px;
+                top: -50px;
+                margin-bottom: -30px;
+                border-width: 3px;
+            }
+
+            .hero-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .hero-card .stat {
+                padding: 0.5rem 0;
+            }
+
+            .hero-card .stat-label {
+                font-size: 0.8rem;
+            }
+
+            .hero-card .stat-value {
+                font-size: 0.8rem;
             }
 
             .profile-container {
-                width: 200px;
-                height: 200px;
+                width: 160px;
+                height: 160px;
             }
 
             .nav-links {
                 display: none;
             }
 
+            .hamburger {
+                display: flex;
+            }
+
+            section {
+                padding: 6rem 4% 3rem;
+                min-height: auto;
+            }
+
+            .section-title {
+                font-size: clamp(1.6rem, 5vw, 2.2rem);
+            }
+
+            .section-subtitle {
+                font-size: 0.95rem;
+                margin-bottom: 2.5rem;
+                padding: 0 0.5rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+                margin-top: 2rem;
+            }
+
+            .about-card {
+                padding: 1.8rem;
+            }
+
+            .about-card-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .about-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .about-card p {
+                font-size: 0.9rem;
+            }
+
+            .skills {
+                padding: 5rem 4%;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin-top: 2rem;
+            }
+
+            .skill-item {
+                padding: 1.5rem;
+            }
+
             .timeline::before {
-                left: 20px;
+                left: 16px;
             }
 
             .timeline-item:nth-child(odd),
             .timeline-item:nth-child(even) {
-                padding-left: 60px;
+                padding-left: 45px;
                 padding-right: 0;
                 text-align: left;
             }
 
+            .timeline-item {
+                margin-bottom: 2rem;
+            }
+
             .timeline-dot {
-                left: 20px;
+                left: 16px;
+                width: 16px;
+                height: 16px;
+                top: 1.5rem;
+            }
+
+            .timeline-content {
+                padding: 1.5rem;
+            }
+
+            .timeline-content h3 {
+                font-size: 1.1rem;
+            }
+
+            .timeline-content ul {
+                font-size: 0.85rem;
+                padding-left: 0.8rem !important;
+            }
+
+            .projects {
+                padding: 5rem 4%;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+                margin-top: 2rem;
+            }
+
+            .project-card {
+                padding: 1.5rem;
+            }
+
+            .project-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .project-card p {
+                font-size: 0.9rem;
+            }
+
+            .project-tags {
+                gap: 0.4rem;
+            }
+
+            .project-tag {
+                font-size: 0.8rem;
+                padding: 0.3rem 0.8rem;
+            }
+
+            .tech-stack {
+                padding: 4rem 4%;
+            }
+
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.8rem;
+                margin-top: 2rem;
+            }
+
+            .tech-card {
+                padding: 1.2rem 0.8rem;
+            }
+
+            .tech-icon {
+                font-size: 2rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .tech-name {
+                font-size: 0.8rem;
             }
 
             .contact-links {
@@ -979,12 +1262,273 @@
                 align-items: center;
             }
 
+            .contact {
+                padding: 5rem 4%;
+            }
+
             .contact-grid {
                 grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin-top: 2rem;
+            }
+
+            .contact-card {
+                padding: 1.5rem;
+            }
+
+            .contact-card-icon {
+                font-size: 2rem;
+            }
+
+            .contact-form-wrapper {
+                padding: 1.5rem;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 0.9rem;
+                font-size: 0.95rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.95rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 0.8rem !important;
+                padding: 1.2rem !important;
+                margin-top: 2rem !important;
+            }
+
+            .stats-bar div > div {
+                padding: 1rem 0.5rem !important;
+            }
+
+            .stats-bar div > div > div:first-child {
+                font-size: 2rem !important;
+            }
+
+            .stats-bar div > div > div:nth-child(2) {
+                font-size: 1.5rem !important;
+            }
+
+            footer {
+                padding: 2rem 4%;
+                font-size: 0.85rem;
+            }
+
+            .whatsapp-float {
+                right: 1rem;
+                bottom: 1.5rem;
+                width: 54px;
+                height: 54px;
+                font-size: 1.6rem;
+            }
+
+            .whatsapp-float .tooltip {
+                display: none;
+            }
+
+            .back-to-top {
+                right: 1rem;
+                bottom: 5.5rem;
+                width: 42px;
+                height: 42px;
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: clamp(1.6rem, 7vw, 2.2rem);
+            }
+
+            .hero-content .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .hero-content p {
+                font-size: 0.85rem;
+            }
+
+            .hero-visual {
+                max-width: 290px;
+            }
+
+            .hero-card {
+                padding: 0.6rem 1rem 1.2rem;
+            }
+
+            .hero-card .profile-small {
+                width: 80px;
+                height: 80px;
+                top: -40px;
+                margin-bottom: -20px;
+            }
+
+            .hero-card h3 {
+                font-size: 1rem;
+            }
+
+            .hero-card .stat-label {
+                font-size: 0.75rem;
+            }
+
+            .hero-card .stat-value {
+                font-size: 0.75rem;
+            }
+
+            section {
+                padding: 5rem 3% 2.5rem;
+            }
+
+            .section-title {
+                font-size: clamp(1.4rem, 6vw, 1.8rem);
+            }
+
+            .section-subtitle {
+                font-size: 0.85rem;
+                margin-bottom: 2rem;
+            }
+
+            .about-card {
+                padding: 1.4rem;
+            }
+
+            .project-card {
+                padding: 1.2rem;
+            }
+
+            .timeline-content {
+                padding: 1.2rem;
             }
 
             .tech-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.6rem;
+            }
+
+            .tech-card {
+                padding: 1rem 0.6rem;
+            }
+
+            .tech-icon {
+                font-size: 1.6rem;
+            }
+
+            .contact-card {
+                padding: 1.2rem;
+            }
+
+            .contact-form-wrapper {
+                padding: 1.2rem;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .whatsapp-float {
+                width: 48px;
+                height: 48px;
+                font-size: 1.4rem;
+                right: 0.8rem;
+                bottom: 1rem;
+            }
+
+            .back-to-top {
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+                right: 0.8rem;
+                bottom: 4.8rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 0.5rem !important;
+                padding: 1rem !important;
+            }
+
+            .stats-bar div > div {
+                padding: 0.8rem 0.3rem !important;
+            }
+
+            .stats-bar div > div > div:first-child {
+                font-size: 1.6rem !important;
+            }
+
+            .stats-bar div > div > div:nth-child(2) {
+                font-size: 1.3rem !important;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hero-visual {
+                max-width: 250px;
+            }
+
+            .hero-card .profile-small {
+                width: 70px;
+                height: 70px;
+                top: -35px;
+                margin-bottom: -15px;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-buttons {
+                max-width: 100%;
+            }
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .hero-card {
+                transform: none !important;
+                transition: none !important;
+            }
+
+            .tilt-card {
+                transform: none !important;
+                transition: none !important;
+            }
+
+            .btn {
+                transition: opacity 0.2s ease, box-shadow 0.2s ease;
+            }
+
+            .btn:active {
+                opacity: 0.85;
+            }
+
+            #cursor-glow {
+                display: none;
+            }
+
+            .timeline-dot {
+                animation: none !important;
+            }
+
+            .whatsapp-float .tooltip {
+                display: none;
             }
         }
 
@@ -1198,6 +1742,22 @@
     <div id="canvas-container"></div>
     <div id="cursor-glow"></div>
 
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <!-- Mobile Nav Sidebar -->
+    <nav class="mobile-nav" id="mobileNav">
+        <ul>
+            <li><a href="#home" class="mobile-nav-link">Beranda</a></li>
+            <li><a href="#about" class="mobile-nav-link">Tentang</a></li>
+            <li><a href="#skills" class="mobile-nav-link">Keahlian</a></li>
+            <li><a href="#experience" class="mobile-nav-link">Pengalaman</a></li>
+            <li><a href="#projects" class="mobile-nav-link">Proyek</a></li>
+            <li><a href="#tech-stack" class="mobile-nav-link">Tech Stack</a></li>
+            <li><a href="#contact" class="mobile-nav-link">Kontak</a></li>
+        </ul>
+    </nav>
+
     <nav id="navbar">
         <div class="nav-content">
             <div class="logo">KS</div>
@@ -1210,6 +1770,11 @@
                 <li><a href="#tech-stack">Tech Stack</a></li>
                 <li><a href="#contact">Kontak</a></li>
             </ul>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </nav>
 
@@ -1596,7 +2161,7 @@
     </section>
 
     <footer>
-        <p>© 2026 Kenny Saputra. Dibuat dengan ❤️ dan teknologi modern</p>
+        <p>© 2026 Kenny Saputra. All Rights Reserved.</p>
     </footer>
 
     <script>
@@ -1725,32 +2290,35 @@
         function animateScene() {
             requestAnimationFrame(animateScene);
 
-            targetX += (mouseX - targetX) * 0.03;
-            targetY += (mouseY - targetY) * 0.03;
+            const isMobile = window.__IS_MOBILE || false;
+            const speedMul = isMobile ? 0.4 : 1;
+
+            targetX += (mouseX - targetX) * (isMobile ? 0.015 : 0.03);
+            targetY += (mouseY - targetY) * (isMobile ? 0.015 : 0.03);
 
             // Slow rotation
-            particlesMesh.rotation.y += 0.0003;
-            particlesMesh.rotation.x += 0.0001;
+            particlesMesh.rotation.y += 0.0003 * speedMul;
+            particlesMesh.rotation.x += 0.0001 * speedMul;
 
             // Animate shapes
             geoGroup.children.forEach((child, index) => {
-                child.rotation.x += 0.002 + (index * 0.001);
-                child.rotation.y += 0.003 + (index * 0.001);
+                child.rotation.x += (0.002 + (index * 0.001)) * speedMul;
+                child.rotation.y += (0.003 + (index * 0.001)) * speedMul;
             });
 
             // Mouse parallax
             geoGroup.children.forEach((child, i) => {
                 const factor = 0.3 + (i * 0.1);
-                child.position.x += (child.userData?.baseX ?? child.position.x - targetX * factor - child.position.x) * 0.02;
-                child.position.y += (child.userData?.baseY ?? child.position.y + targetY * factor - child.position.y) * 0.02;
+                child.position.x += (child.userData?.baseX ?? child.position.x - targetX * factor - child.position.x) * (isMobile ? 0.01 : 0.02);
+                child.position.y += (child.userData?.baseY ?? child.position.y + targetY * factor - child.position.y) * (isMobile ? 0.01 : 0.02);
                 if (!child.userData) {
                     child.userData = { baseX: child.position.x, baseY: child.position.y };
                 }
             });
 
             // Camera subtle movement
-            camera.position.x += (targetX * 0.02 - camera.position.x) * 0.01;
-            camera.position.y += (targetY * 0.02 - camera.position.y) * 0.01;
+            camera.position.x += (targetX * 0.02 - camera.position.x) * (isMobile ? 0.005 : 0.01);
+            camera.position.y += (targetY * 0.02 - camera.position.y) * (isMobile ? 0.005 : 0.01);
             camera.lookAt(scene.position);
 
             renderer.render(scene, camera);
@@ -1958,6 +2526,77 @@
                 }
             });
         });
+
+        // =============================================
+        // MOBILE NAV TOGGLE (Hamburger Menu)
+        // =============================================
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMobileNav() {
+            hamburgerBtn.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            mobileNavOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        }
+
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', toggleMobileNav);
+        }
+
+        if (mobileNavOverlay) {
+            mobileNavOverlay.addEventListener('click', toggleMobileNav);
+        }
+
+        // Close mobile nav on link click
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileNav.classList.contains('active')) {
+                    toggleMobileNav();
+                }
+            });
+        });
+
+        // Close mobile nav on window resize above breakpoint
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 968 && mobileNav.classList.contains('active')) {
+                toggleMobileNav();
+            }
+        });
+
+        // =============================================
+        // THREE.JS MOBILE PERFORMANCE OPTIMIZATION
+        // =============================================
+        (function optimizeThreeJSForMobile() {
+            const isMobile = window.innerWidth <= 768;
+            const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+            if (isTouchDevice) {
+                // Disable cursor glow on touch devices
+                const glow = document.getElementById('cursor-glow');
+                if (glow) glow.style.display = 'none';
+            }
+
+            if (isMobile) {
+                // Reduce render quality on mobile
+                if (renderer) {
+                    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+                }
+
+                // Lower particle opacity and size on mobile
+                if (particlesMaterial) {
+                    particlesMaterial.opacity = 0.4;
+                    particlesMaterial.size = 0.012;
+                }
+
+                // Set mobile flag for animateScene to use
+                window.__IS_MOBILE = true;
+            } else {
+                window.__IS_MOBILE = false;
+            }
+        })();
 
         // =============================================
         // NAVBAR SCROLL EFFECT
